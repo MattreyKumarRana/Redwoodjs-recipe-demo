@@ -1,0 +1,96 @@
+/**
+ * START --- SETUP TAILWINDCSS EDIT
+ *
+ * `yarn rw setup ui tailwindcss` placed these directives here
+ * to inject Tailwind's styles into your CSS.
+ * For more information, see: https://tailwindcss.com/docs/installation
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/**
+ * END --- SETUP TAILWINDCSS EDIT
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+ .flame {
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(circle at 50% 60%, #ff6b00, #ff4500, #ff0000);
+  border-radius: 50% 50% 45% 45%;
+  animation: flicker 0.3s infinite alternate;
+  box-shadow: 0 0 10px #ff6b00, 0 0 20px #ff4500;
+  transform-origin: bottom center;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.1) translateY(-2px) rotate(-2deg);
+    opacity: 0.8;
+  }
+}
+
+.flame.delay-100 {
+  animation-delay: 0.1s;
+}
+.flame.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+}
+
+.card-shine:hover::before {
+  animation: shine 1s ease-in-out;
+}
+
+
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
